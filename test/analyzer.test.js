@@ -53,6 +53,38 @@ test('detects repeated long context blocks across turns', () => {
   assert.ok(result.findings.some((finding) => finding.ruleId === 'repeated-context'));
 });
 
+test('normalizes OpenRouter generation and activity field aliases', () => {
+  const result = analyzeSession([
+    {
+      data: {
+        model: 'anthropic/claude-sonnet-4.5',
+        provider_name: 'ProviderA',
+        tokens_prompt: 12000,
+        tokens_completion: 300,
+        native_tokens_cached: 9000,
+        total_cost: 0.6
+      }
+    },
+    {
+      model_permaslug: 'anthropic/claude-sonnet-4.5',
+      provider_name: 'ProviderB',
+      tokens_prompt: 12500,
+      tokens_completion: 320,
+      native_tokens_cached: 0,
+      cost_total: 1.9
+    }
+  ]);
+
+  assert.equal(result.summary.totalPromptTokens, 24500);
+  assert.equal(result.summary.totalCompletionTokens, 620);
+  assert.equal(result.summary.totalCachedTokens, 9000);
+  assert.equal(result.summary.totalCost, 2.5);
+  assert.equal(result.turns[0].provider, 'ProviderA');
+  assert.equal(result.turns[1].model, 'anthropic/claude-sonnet-4.5');
+  assert.ok(result.findings.some((finding) => finding.ruleId === 'provider-drift'));
+  assert.ok(result.findings.some((finding) => finding.ruleId === 'cache-miss-spike'));
+});
+
 test('returns a nonzero budget status when session cost exceeds budget', () => {
   const result = analyzeSession(
     [

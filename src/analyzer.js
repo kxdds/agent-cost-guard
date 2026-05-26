@@ -126,19 +126,20 @@ export function renderMarkdownReport(result) {
 }
 
 function normalizeTurn(record, index) {
-  const usage = record.usage ?? record.response?.usage ?? record.generation?.usage ?? {};
+  const source = record.data && typeof record.data === 'object' && !Array.isArray(record.data) ? { ...record.data, rawEnvelope: record } : record;
+  const usage = objectFrom(source.usage) ?? objectFrom(source.response?.usage) ?? objectFrom(source.generation?.usage) ?? {};
   const promptDetails = usage.prompt_tokens_details ?? usage.input_tokens_details ?? {};
-  const cost = Number(record.cost ?? usage.cost ?? record.response?.cost ?? record.generation?.cost ?? usage.cost_details?.total_cost ?? 0) || 0;
-  const promptTokens = numberFrom(usage.prompt_tokens, usage.input_tokens, usage.input, record.prompt_tokens);
-  const cachedTokens = numberFrom(promptDetails.cached_tokens, promptDetails.cache_read_tokens, usage.cached_tokens, usage.cache_read_input_tokens);
+  const cost = Number(source.cost ?? source.total_cost ?? source.cost_total ?? usage.cost ?? source.response?.cost ?? source.generation?.cost ?? usage.cost_details?.total_cost ?? 0) || 0;
+  const promptTokens = numberFrom(usage.prompt_tokens, usage.input_tokens, usage.input, source.prompt_tokens, source.tokens_prompt, source.native_tokens_prompt);
+  const cachedTokens = numberFrom(promptDetails.cached_tokens, promptDetails.cache_read_tokens, usage.cached_tokens, usage.cache_read_input_tokens, source.native_tokens_cached, source.tokens_cached);
 
   return {
     raw: record,
-    turn: Number(record.turn ?? record.turn_id ?? index + 1),
-    model: record.model ?? record.request?.model ?? record.response?.model ?? record.generation?.model ?? null,
-    provider: record.provider ?? record.provider_name ?? record.response?.provider ?? record.generation?.provider ?? record.extra?.provider ?? null,
+    turn: Number(source.turn ?? source.turn_id ?? index + 1),
+    model: source.model ?? source.model_permaslug ?? source.request?.model ?? source.response?.model ?? source.generation?.model ?? null,
+    provider: source.provider ?? source.provider_name ?? source.response?.provider ?? source.generation?.provider ?? source.extra?.provider ?? null,
     promptTokens,
-    completionTokens: numberFrom(usage.completion_tokens, usage.output_tokens, usage.output, record.completion_tokens),
+    completionTokens: numberFrom(usage.completion_tokens, usage.output_tokens, usage.output, source.completion_tokens, source.tokens_completion, source.native_tokens_completion),
     cachedTokens,
     cacheWriteTokens: numberFrom(promptDetails.cache_write_tokens, promptDetails.cache_creation_input_tokens, usage.cache_write_tokens, usage.cache_creation_input_tokens),
     cacheRatio: promptTokens > 0 ? cachedTokens / promptTokens : 0,
@@ -226,6 +227,10 @@ function numberFrom(...values) {
     if (Number.isFinite(number)) return number;
   }
   return 0;
+}
+
+function objectFrom(value) {
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : null;
 }
 
 function normalizeText(text) {

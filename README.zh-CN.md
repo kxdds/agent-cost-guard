@@ -89,6 +89,8 @@ CLI 支持 JSON 数组、单个 JSON 对象、包含 `records`/`generations`/`da
 
 字段别名和更多例子见 [docs/log-format.zh-CN.md](./docs/log-format.zh-CN.md)。
 
+也支持 OpenRouter Generation API 和 Activity 风格记录里的字段，例如 `provider_name`、`model_permaslug`、`tokens_prompt`、`tokens_completion`、`native_tokens_cached`、`total_cost`、`cost_total`。
+
 ## 为什么需要它
 
 AI 编码代理的成本经常来自不可见的会话行为：
@@ -104,6 +106,8 @@ V1 范围参考的公开信号：
 - [OpenAI prompt caching 文档](https://platform.openai.com/docs/guides/prompt-caching/overview) 说明 1024 token 以上自动缓存，并返回 `cached_tokens`。
 - [Cline issue #10596](https://github.com/cline/cline/issues/10596) 报告 OpenRouter provider pinning 问题会放大长上下文工作流成本。
 - [Langfuse](https://langfuse.com/docs/observability/features/token-and-cost-tracking)、[Helicone](https://docs.helicone.ai/guides)、[LiteLLM](https://docs.litellm.ai/docs/proxy/cost_tracking) 展示了更完整的观测与成本管理生态，本项目定位为补充。
+
+字段别名和 V1 规则依据见 [docs/public-sources.md](./docs/public-sources.md)。
 
 ## 和观测平台的区别
 

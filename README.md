@@ -89,6 +89,8 @@ The CLI accepts JSON arrays, single JSON objects, JSON objects with `records`, `
 
 See [docs/log-format.md](./docs/log-format.md) for supported aliases and examples.
 
+OpenRouter Generation API and Activity-style records are also accepted, including fields such as `provider_name`, `model_permaslug`, `tokens_prompt`, `tokens_completion`, `native_tokens_cached`, `total_cost`, and `cost_total`.
+
 ## Why This Exists
 
 AI coding agent cost is often driven by invisible session behavior:
@@ -104,6 +106,8 @@ Public signals behind the V1 scope:
 - [OpenAI prompt caching docs](https://platform.openai.com/docs/guides/prompt-caching/overview) document automatic caching for prompts of 1024 tokens or more and the `cached_tokens` usage field.
 - [Cline issue #10596](https://github.com/cline/cline/issues/10596) reports OpenRouter provider pinning problems that can inflate long-context workflow costs.
 - [Langfuse token and cost tracking docs](https://langfuse.com/docs/observability/features/token-and-cost-tracking), [Helicone docs](https://docs.helicone.ai/guides), and [LiteLLM cost tracking docs](https://docs.litellm.ai/docs/proxy/cost_tracking) show the broader observability category this CLI complements.
+
+See [docs/public-sources.md](./docs/public-sources.md) for the public docs and issue signals used to shape field aliases and V1 rules.
 
 ## How It Compares
 
