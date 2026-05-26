@@ -6,6 +6,7 @@
 
 - [README](./README.md): overview, quickstart, supported checks, and project scope.
 - [Chinese README](./README.zh-CN.md): Chinese overview, quickstart, and usage notes.
+- [Project logo](./docs/assets/agent-cost-guard.svg): repository icon used by the README.
 - [Log format guide](./docs/log-format.md): supported JSON/JSONL fields and examples.
 - [Chinese log format guide](./docs/log-format.zh-CN.md): Chinese guide for supported log fields.
 - [Agent instructions](./AGENTS.md): commands and contribution notes for coding agents.

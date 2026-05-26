@@ -1,0 +1,10 @@
+<svg width="160" height="160" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">agent-cost-guard logo</title>
+  <desc id="desc">A shield containing a terminal prompt and cost graph.</desc>
+  <rect width="160" height="160" rx="32" fill="#0F172A"/>
+  <path d="M80 24L122 39V72C122 101.5 104.3 125.6 80 136C55.7 125.6 38 101.5 38 72V39L80 24Z" fill="#111827" stroke="#38BDF8" stroke-width="6"/>
+  <path d="M59 68L72 80L59 92" stroke="#A7F3D0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M80 96H104" stroke="#A7F3D0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M58 112C69 105 76 107 84 111C93 116 102 113 113 102" stroke="#FACC15" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="113" cy="102" r="5" fill="#FACC15"/>
+</svg>

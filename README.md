@@ -1,10 +1,37 @@
-# agent-cost-guard
+<p align="center">
+  <img src="./docs/assets/agent-cost-guard.svg" width="96" alt="agent-cost-guard logo" />
+</p>
 
-Offline cost and context diagnostics for AI coding agent sessions.
+<h1 align="center">agent-cost-guard</h1>
+
+<p align="center">
+  Offline cost and context diagnostics for AI coding agent sessions.
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kxdds/agent-cost-guard/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kxdds/agent-cost-guard?style=flat-square"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="Node.js 20+" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-0EA5E9?style=flat-square"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="Local first" src="https://img.shields.io/badge/local--first-offline-111827?style=flat-square"></a>
+</p>
 
 `agent-cost-guard` is a no-dependency Node.js CLI that reads local JSON/JSONL logs and reports likely cost and context issues: provider drift, prompt cache misses, repeated context, premium-model overuse, and budget overruns.
 
 It is built for developers using Cline, OpenRouter, LiteLLM, Claude Code, Codex, or other OpenAI-compatible AI coding workflows who want a local, deterministic check before a session becomes expensive.
+
+## Contents
+
+- [Quickstart](#quickstart)
+- [Example Output](#example-output)
+- [What It Catches](#what-it-catches)
+- [Input Format](#input-format)
+- [Why This Exists](#why-this-exists)
+- [How It Compares](#how-it-compares)
+- [Roadmap](#roadmap)
 
 ## Quickstart
 
@@ -31,7 +58,7 @@ The bundled fixture is synthetic demo data. It is designed to exercise the rules
 
 ## What It Catches
 
-| Check | What it means | Typical fix |
+| Check | Signal | Typical fix |
 |---|---|---|
 | Provider drift | Adjacent turns use the same model through different providers | Pin provider routing or preserve `provider.order` |
 | Cache miss spike | Long prompts suddenly have little or no cached input | Stabilize prompt prefixes and provider routing |
@@ -78,17 +105,17 @@ Public signals behind the V1 scope:
 - [Cline issue #10596](https://github.com/cline/cline/issues/10596) reports OpenRouter provider pinning problems that can inflate long-context workflow costs.
 - [Langfuse token and cost tracking docs](https://langfuse.com/docs/observability/features/token-and-cost-tracking), [Helicone docs](https://docs.helicone.ai/guides), and [LiteLLM cost tracking docs](https://docs.litellm.ai/docs/proxy/cost_tracking) show the broader observability category this CLI complements.
 
-## Positioning
+## How It Compares
 
-Use `agent-cost-guard` when you want a local report from raw logs. Use Langfuse, Helicone, LiteLLM, or your provider dashboard when you need hosted observability, production tracing, team dashboards, or billing reconciliation.
+| Use case | Use `agent-cost-guard` | Use observability platforms |
+|---|---|---|
+| Local analysis of exported AI coding logs | Yes | Sometimes |
+| Deterministic rules with no hosted service | Yes | Usually no |
+| Production tracing and dashboards | No | Yes |
+| Team spend analytics and billing reconciliation | No | Yes |
+| Quick CI budget guard from a JSONL session | Yes | Sometimes |
 
-## Non-Goals
-
-- Not a billing system. Provider invoices are the source of truth.
-- Not a hosted dashboard.
-- Not a proxy gateway in V1.
-- Not an LLM judge. Rules are deterministic and inspect local logs only.
-- Not a replacement for Langfuse, Helicone, OpenRouter, or LiteLLM.
+Provider invoices remain the source of truth. This tool estimates and diagnoses cost behavior from logs.
 
 ## Roadmap
 

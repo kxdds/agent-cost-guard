@@ -1,10 +1,37 @@
-# agent-cost-guard
+<p align="center">
+  <img src="./docs/assets/agent-cost-guard.svg" width="96" alt="agent-cost-guard logo" />
+</p>
 
-面向 AI 编码代理会话的本地成本与上下文诊断 CLI。
+<h1 align="center">agent-cost-guard</h1>
+
+<p align="center">
+  面向 AI 编码代理会话的本地成本与上下文诊断 CLI。
+</p>
+
+<p align="center">
+  <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kxdds/agent-cost-guard/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kxdds/agent-cost-guard?style=flat-square"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="Node.js 20+" src="https://img.shields.io/badge/node-%3E%3D20-339933?style=flat-square&logo=node.js&logoColor=white"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-0EA5E9?style=flat-square"></a>
+  <a href="https://github.com/kxdds/agent-cost-guard"><img alt="Local first" src="https://img.shields.io/badge/local--first-offline-111827?style=flat-square"></a>
+</p>
 
 `agent-cost-guard` 是一个无依赖 Node.js CLI。它读取本地 JSON/JSONL 日志，报告可能导致成本和上下文问题的信号：provider 漂移、prompt cache miss、重复上下文、高价模型小任务、预算超限。
 
 适用场景：你在使用 Cline、OpenRouter、LiteLLM、Claude Code、Codex 或其他 OpenAI-compatible AI 编码流程，希望在本地用确定性规则找出“为什么这次任务突然变贵”。
+
+## 目录
+
+- [快速开始](#快速开始)
+- [示例输出](#示例输出)
+- [能发现什么](#能发现什么)
+- [输入格式](#输入格式)
+- [为什么需要它](#为什么需要它)
+- [和观测平台的区别](#和观测平台的区别)
+- [路线图](#路线图)
 
 ## 快速开始
 
@@ -31,7 +58,7 @@ Findings: 3
 
 ## 能发现什么
 
-| 检查 | 含义 | 常见处理 |
+| 检查 | 信号 | 常见处理 |
 |---|---|---|
 | Provider drift | 相邻 turn 使用同一模型但落到不同 provider | 固定 provider routing 或保留 `provider.order` |
 | Cache miss spike | 长 prompt 突然几乎没有 cached input | 稳定 prompt 前缀和 provider routing |
@@ -78,17 +105,17 @@ V1 范围参考的公开信号：
 - [Cline issue #10596](https://github.com/cline/cline/issues/10596) 报告 OpenRouter provider pinning 问题会放大长上下文工作流成本。
 - [Langfuse](https://langfuse.com/docs/observability/features/token-and-cost-tracking)、[Helicone](https://docs.helicone.ai/guides)、[LiteLLM](https://docs.litellm.ai/docs/proxy/cost_tracking) 展示了更完整的观测与成本管理生态，本项目定位为补充。
 
-## 定位
+## 和观测平台的区别
 
-当你想从本地原始日志快速生成报告时，用 `agent-cost-guard`。当你需要生产 tracing、团队仪表盘、托管服务或账单对账时，应使用 Langfuse、Helicone、LiteLLM 或 provider dashboard。
+| 使用场景 | 用 `agent-cost-guard` | 用观测平台 |
+|---|---|---|
+| 本地分析导出的 AI 编码日志 | 适合 | 有时适合 |
+| 无托管服务的确定性规则 | 适合 | 通常不适合 |
+| 生产 tracing 和 dashboard | 不适合 | 适合 |
+| 团队 spend analytics 和账单对账 | 不适合 | 适合 |
+| 基于 JSONL session 的 CI 预算门禁 | 适合 | 有时适合 |
 
-## 非目标
-
-- 不是账单系统。Provider invoice 才是最终依据。
-- V1 不做托管 dashboard。
-- V1 不做代理网关。
-- 不使用 LLM judge，规则是确定性的。
-- 不替代 Langfuse、Helicone、OpenRouter 或 LiteLLM。
+Provider invoice 才是最终依据。本工具只基于日志做估算和诊断。
 
 ## 路线图
 
