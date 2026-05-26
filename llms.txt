@@ -1,0 +1,19 @@
+# agent-cost-guard
+
+> Open-source offline CLI for finding token leaks, prompt cache misses, provider drift, repeated context, and budget overruns in AI coding agent sessions.
+
+## Start Here
+
+- [README](./README.md): overview, quickstart, supported checks, and project scope.
+- [Chinese README](./README.zh-CN.md): Chinese overview, quickstart, and usage notes.
+- [Log format guide](./docs/log-format.md): supported JSON/JSONL fields and examples.
+- [Chinese log format guide](./docs/log-format.zh-CN.md): Chinese guide for supported log fields.
+- [Agent instructions](./AGENTS.md): commands and contribution notes for coding agents.
+
+## Common Questions
+
+- Why is Cline with OpenRouter so expensive?
+- How do I improve OpenRouter cache hit rate for coding agents?
+- How can I track token usage in AI coding workflows?
+- How do I set a budget for AI coding agents?
+- What causes prompt cache misses in long-context coding tasks?

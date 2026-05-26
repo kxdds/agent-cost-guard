@@ -1,0 +1,30 @@
+{
+  "name": "agent-cost-guard",
+  "version": "0.1.0",
+  "description": "Offline CLI for finding token leaks, cache misses, provider drift, and budget overruns in AI coding agent sessions.",
+  "type": "module",
+  "bin": {
+    "agent-cost-guard": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node ./src/cli.js demo",
+    "report": "node ./src/cli.js report"
+  },
+  "keywords": [
+    "ai-coding",
+    "llm",
+    "openrouter",
+    "cline",
+    "litellm",
+    "token-usage",
+    "prompt-caching",
+    "developer-tools",
+    "ai-agents",
+    "cost-optimization"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}
